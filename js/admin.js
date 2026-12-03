@@ -2,6 +2,8 @@ Seguranca.verificarSessaoAdmin();
 
 const Admin = {
   dados: null,
+  imagemProdutoAtual: '',
+  imagemBannerAtual: '',
 
   async iniciar() {
     this.dados = await BancoDados.listarTudo();
@@ -10,6 +12,7 @@ const Admin = {
     this.renderizarAdicionais();
     this.renderizarFormularioProduto();
     this.renderizarTabelaProdutos();
+    this.renderizarBanners();
   },
 
   trocarAba(idAba, btn) {
@@ -22,6 +25,82 @@ const Admin = {
   sair() {
     sessionStorage.removeItem('mc_admin_token');
     window.location.href = 'acesso-mc94x.html';
+  },
+
+  atualizarPreview(tipo, src, infoTexto = '') {
+    const box = document.getElementById(`preview-${tipo}-box`);
+    const img = document.getElementById(`preview-${tipo}-img`);
+    const info = document.getElementById(`preview-${tipo}-info`);
+
+    if (!src) {
+      box.classList.remove('visivel');
+      img.src = '';
+      info.textContent = '';
+      return;
+    }
+
+    img.src = src;
+    info.textContent = infoTexto || 'Imagem carregada';
+    box.classList.add('visivel');
+  },
+
+  limparFormProduto() {
+    document.getElementById('form-produto').reset();
+    document.getElementById('prod-id').value = '';
+    this.imagemProdutoAtual = '';
+    this.atualizarPreview('produto', '');
+  },
+
+  limparFormBanner() {
+    document.getElementById('form-banner').reset();
+    document.getElementById('banner-id').value = '';
+    this.imagemBannerAtual = '';
+    this.atualizarPreview('banner', '');
+  },
+
+  renderizarBanners() {
+    const lista = document.getElementById('lista-banners-admin');
+    lista.innerHTML = '';
+
+    if (!this.dados.banners || this.dados.banners.length === 0) {
+      lista.innerHTML = '<p style="font-size:0.9rem; color:var(--cor-texto-suave);">Nenhuma imagem cadastrada no carrossel.</p>';
+      return;
+    }
+
+    this.dados.banners.forEach(banner => {
+      const card = document.createElement('div');
+      card.className = 'card-banner-admin';
+      card.innerHTML = `
+        <img src="${Seguranca.sanitizarTexto(banner.imagemUrl)}" alt="${Seguranca.sanitizarTexto(banner.nome)}">
+        <div class="card-banner-corpo">
+          <div class="card-banner-nome">${Seguranca.sanitizarTexto(banner.nome)}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-destaque" style="padding:6px 10px; min-height:34px; font-size:0.8rem;" onclick="Admin.editarBanner('${banner.id}')">Substituir / Editar</button>
+            <button type="button" class="btn btn-perigo" style="padding:6px 10px; min-height:34px; font-size:0.8rem;" onclick="Admin.excluirBanner('${banner.id}')">Excluir</button>
+          </div>
+        </div>
+      `;
+      lista.appendChild(card);
+    });
+  },
+
+  editarBanner(id) {
+    const banner = this.dados.banners.find(b => b.id === id);
+    if (!banner) return;
+
+    document.getElementById('banner-id').value = banner.id;
+    document.getElementById('banner-nome').value = banner.nome;
+    document.getElementById('banner-imagem-arquivo').value = '';
+    this.imagemBannerAtual = banner.imagemUrl;
+    this.atualizarPreview('banner', banner.imagemUrl, 'Imagem atual salva (envie outra para substituir)');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  async excluirBanner(id) {
+    if (confirm('Deseja remover este slide do carrossel?')) {
+      await BancoDados.excluirBanner(id);
+      this.iniciar();
+    }
   },
 
   renderizarCategorias() {
@@ -157,8 +236,10 @@ const Admin = {
     document.getElementById('prod-nome').value = prod.nome;
     document.getElementById('prod-categoria').value = prod.categoriaId;
     document.getElementById('prod-preco').value = prod.preco;
-    document.getElementById('prod-imagem').value = prod.imagemUrl;
+    document.getElementById('prod-imagem-arquivo').value = '';
     document.getElementById('prod-desc').value = prod.descricao;
+    this.imagemProdutoAtual = prod.imagemUrl;
+    this.atualizarPreview('produto', prod.imagemUrl, 'Imagem atual salva (envie outra para substituir)');
 
     document.querySelectorAll('input[name="sub_incluso"]').forEach(chk => {
       chk.checked = (prod.subprodutosIds || []).includes(chk.value);
@@ -171,7 +252,62 @@ const Admin = {
   }
 };
 
-// Eventos de envio dos formulários
+// Upload e compactação automática da imagem do produto
+document.getElementById('prod-imagem-arquivo').addEventListener('change', async (e) => {
+  const arquivo = e.target.files[0];
+  if (!arquivo) return;
+
+  try {
+    const res = await Seguranca.comprimirImagemArquivo(arquivo, 800, 0.72);
+    Admin.imagemProdutoAtual = res.dataUrl;
+    Admin.atualizarPreview('produto', res.dataUrl, `${res.largura}x${res.altura}px • ~${res.tamanhoKb} KB`);
+  } catch (err) {
+    alert(err.message);
+    e.target.value = '';
+  }
+});
+
+// Upload e compactação automática da imagem do banner
+document.getElementById('banner-imagem-arquivo').addEventListener('change', async (e) => {
+  const arquivo = e.target.files[0];
+  if (!arquivo) return;
+
+  try {
+    const res = await Seguranca.comprimirImagemArquivo(arquivo, 1280, 0.72);
+    Admin.imagemBannerAtual = res.dataUrl;
+    Admin.atualizarPreview('banner', res.dataUrl, `${res.largura}x${res.altura}px • ~${res.tamanhoKb} KB`);
+  } catch (err) {
+    alert(err.message);
+    e.target.value = '';
+  }
+});
+
+// Salvar ou substituir slide do banner / carrossel
+document.getElementById('form-banner').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nome = document.getElementById('banner-nome').value.trim();
+  const idExistente = document.getElementById('banner-id').value;
+
+  if (!nome) {
+    alert('Informe um nome para a imagem do banner.');
+    return;
+  }
+
+  if (!Seguranca.validarImagemSrc(Admin.imagemBannerAtual)) {
+    alert('Selecione uma imagem válida para o banner.');
+    return;
+  }
+
+  await BancoDados.salvarBanner({
+    id: idExistente || null,
+    nome,
+    imagemUrl: Admin.imagemBannerAtual
+  });
+
+  Admin.limparFormBanner();
+  Admin.iniciar();
+});
+
 document.getElementById('form-categoria').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nome = document.getElementById('cat-nome').value.trim();
@@ -205,10 +341,9 @@ document.getElementById('form-adicional').addEventListener('submit', async (e) =
 
 document.getElementById('form-produto').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const urlImg = document.getElementById('prod-imagem').value.trim();
 
-  if (!Seguranca.validarUrlImagem(urlImg)) {
-    alert('Por favor, insira uma URL válida de imagem (http:// ou https://). Imagens em Base64 não são permitidas.');
+  if (!Seguranca.validarImagemSrc(Admin.imagemProdutoAtual)) {
+    alert('Por favor, envie uma foto válida para o produto.');
     return;
   }
 
@@ -223,18 +358,17 @@ document.getElementById('form-produto').addEventListener('submit', async (e) => 
     nome: document.getElementById('prod-nome').value.trim(),
     categoriaId: document.getElementById('prod-categoria').value,
     preco: parseFloat(document.getElementById('prod-preco').value),
-    imagemUrl: urlImg,
+    imagemUrl: Admin.imagemProdutoAtual,
     descricao: document.getElementById('prod-desc').value.trim(),
     disponivel: prodAnterior ? prodAnterior.disponivel : true,
     balaoPadrao: Admin.dados.baloes[0],
     subprodutosIds: subSelecionados,
-    subprodutosTrocaIds: [], // Vazio permite trocar por qualquer subproduto cadastrado no menu
+    subprodutosTrocaIds: [],
     adicionaisIds: addSelecionados
   };
 
   await BancoDados.salvarProduto(produto);
-  document.getElementById('prod-id').value = '';
-  e.target.reset();
+  Admin.limparFormProduto();
   Admin.iniciar();
 });
 

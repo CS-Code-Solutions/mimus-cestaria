@@ -26,17 +26,30 @@
 .logo-area img {
   height: 64px;
   width: auto;
-  max-width: 220px;
+  max-width: 205px;
   object-fit: contain;
   display: block;
 }
 
-.btn-wpp-topo {
-  padding: 7px 11px;
-  font-size: 0.78rem;
-  min-height: 38px;
-  white-space: nowrap;
+.acoes-header-vitrine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex: 0 0 auto;
+}
+
+.btn-wpp-topo,
+.btn-ig-topo {
+  padding: 7px 10px;
+  font-size: 0.75rem;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.btn-instagram {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+  color: var(--cor-branco);
+  border: none;
 }
 
 /* Banner */
@@ -222,10 +235,31 @@
   position: relative;
 }
 
+.modal-topo-produto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.modal-rotulo-produto {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+}
+
+.modal-titulo-produto {
+  color: var(--cor-primaria);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
 .modal-fechar {
-  position: absolute;
-  top: 16px;
-  right: 16px;
   background: var(--cor-secundaria);
   color: var(--cor-texto);
   border: 1px solid var(--cor-borda);
@@ -235,6 +269,7 @@
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .grupo-opcao {
@@ -280,7 +315,7 @@
   cursor: pointer;
 }
 
-/* Botões Flutuantes (WhatsApp + Carrinho) */
+/* Botões Flutuantes (WhatsApp + Instagram + Carrinho) */
 .flutuantes-canto {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -310,6 +345,10 @@
 
 .btn-flutuante-wpp {
   background-color: var(--cor-sucesso);
+}
+
+.btn-flutuante-ig {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
 }
 
 .btn-flutuante-carrinho {
@@ -452,14 +491,15 @@
 
 @media (max-width: 480px) {
   .logo-area img {
-    height: 58px;
-    max-width: 205px;
+    height: 54px;
+    max-width: 165px;
   }
 
-  .btn-wpp-topo {
-    padding: 6px 10px;
-    font-size: 0.75rem;
-    min-height: 36px;
+  .btn-wpp-topo,
+  .btn-ig-topo {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    min-height: 34px;
   }
 
   .banner-texto h1 {

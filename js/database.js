@@ -1,0 +1,146 @@
+const CONFIG_LOJA = {
+  nome: 'Mimun Cestaria',
+  whatsapp: '5551999999999', // Substituir pelo número oficial com DDI + DDD
+  logoUrl: 'https://via.placeholder.com/180x60?text=Mimun+Cestaria', // URL oficial do logo
+  bannerUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1350&q=80',
+  bannerTitulo: 'Presentes afetivos montados com carinho',
+  bannerSubtitulo: 'Escolha sua cesta, personalize o balão, os itens internos e envie seu pedido direto pelo WhatsApp.'
+};
+
+const CHAVE_DB = 'mimun_cestaria_db_v1';
+
+// Dados iniciais de exemplo para a vitrine já abrir funcional
+const DADOS_INICIAIS = {
+  categorias: [
+    { id: 'cat_1', nome: 'Café da Manhã' },
+    { id: 'cat_2', nome: 'Românticas' },
+    { id: 'cat_3', nome: 'Aniversário' }
+  ],
+  subprodutos: [
+    { id: 'sub_1', nome: 'Suco de Laranja Integral 300ml' },
+    { id: 'sub_2', nome: 'Suco de Uva Integral 300ml' },
+    { id: 'sub_3', nome: 'Achocolatado Cremoso 200ml' },
+    { id: 'sub_4', nome: 'Croissant Amanteigado' },
+    { id: 'sub_5', nome: 'Pão de Queijo Artesanal (4 un)' },
+    { id: 'sub_6', nome: 'Bolo Caseiro Mini (Chocolate)' },
+    { id: 'sub_7', nome: 'Bolo Caseiro Mini (Cenoura)' }
+  ],
+  adicionais: [
+    { id: 'add_1', nome: 'Urso de Pelúcia Pequeno', valor: 35.00 },
+    { id: 'add_2', nome: 'Caixa de Ferrero Rocher (8 un)', valor: 28.00 },
+    { id: 'add_3', nome: 'Cartão Personalizado com Foto', valor: 12.00 },
+    { id: 'add_4', nome: 'Caneca de Porcelana Temática', valor: 32.00 }
+  ],
+  baloes: [
+    'Balão Bubble Transparente com Confete Dourado',
+    'Balão Metalizado Coração Vermelho',
+    'Balão Metalizado Parabéns Rose Gold',
+    'Sem Balão'
+  ],
+  produtos: [
+    {
+      id: 'prod_1',
+      nome: 'Cesta Despertar Especial',
+      categoriaId: 'cat_1',
+      descricao: 'Cesta artesanal decorada com laço de cetim, acompanha bebida, salgado assado e doce caseiro.',
+      preco: 149.90,
+      imagemUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80',
+      disponivel: true,
+      balaoPadrao: 'Balão Bubble Transparente com Confete Dourado',
+      subprodutosIds: ['sub_1', 'sub_4', 'sub_6'], // Itens que compõem a cesta
+      subprodutosTrocaIds: ['sub_1', 'sub_2', 'sub_3', 'sub_4', 'sub_5', 'sub_6', 'sub_7'], // Opções permitidas para troca
+      adicionaisIds: ['add_1', 'add_2', 'add_3', 'add_4']
+    }
+  ]
+};
+
+/**
+ * CAMADA DE ABSTRAÇÃO DE BANCO DE DADOS
+ * Para integrar Firebase Firestore no futuro, substitua apenas os métodos abaixo
+ * por chamadas async getDocs / setDoc / updateDoc / deleteDoc mantendo o mesmo retorno.
+ */
+const BancoDados = {
+  _carregar() {
+    const salvo = localStorage.getItem(CHAVE_DB);
+    if (!salvo) {
+      localStorage.setItem(CHAVE_DB, JSON.stringify(DADOS_INICIAIS));
+      return JSON.parse(JSON.stringify(DADOS_INICIAIS));
+    }
+    return JSON.parse(salvo);
+  },
+
+  _salvar(dados) {
+    localStorage.setItem(CHAVE_DB, JSON.stringify(dados));
+  },
+
+  async listarTudo() {
+    return this._carregar();
+  },
+
+  async salvarCategoria(nome) {
+    const db = this._carregar();
+    db.categorias.push({ id: 'cat_' + Date.now(), nome });
+    this._salvar(db);
+  },
+
+  async excluirCategoria(id) {
+    const db = this._carregar();
+    db.categorias = db.categorias.filter(c => c.id !== id);
+    this._salvar(db);
+  },
+
+  async salvarSubproduto(nome) {
+    const db = this._carregar();
+    db.subprodutos.push({ id: 'sub_' + Date.now(), nome });
+    this._salvar(db);
+  },
+
+  async excluirSubproduto(id) {
+    const db = this._carregar();
+    db.subprodutos = db.subprodutos.filter(s => s.id !== id);
+    this._salvar(db);
+  },
+
+  async salvarAdicional(nome, valor) {
+    const db = this._carregar();
+    db.adicionais.push({
+      id: 'add_' + Date.now(),
+      nome,
+      valor: parseFloat(valor)
+    });
+    this._salvar(db);
+  },
+
+  async excluirAdicional(id) {
+    const db = this._carregar();
+    db.adicionais = db.adicionais.filter(a => a.id !== id);
+    this._salvar(db);
+  },
+
+  async salvarProduto(produto) {
+    const db = this._carregar();
+    if (produto.id) {
+      const idx = db.produtos.findIndex(p => p.id === produto.id);
+      if (idx !== -1) db.produtos[idx] = produto;
+    } else {
+      produto.id = 'prod_' + Date.now();
+      db.produtos.push(produto);
+    }
+    this._salvar(db);
+  },
+
+  async alternarDisponibilidade(id) {
+    const db = this._carregar();
+    const prod = db.produtos.find(p => p.id === id);
+    if (prod) {
+      prod.disponivel = !prod.disponivel;
+      this._salvar(db);
+    }
+  },
+
+  async excluirProduto(id) {
+    const db = this._carregar();
+    db.produtos = db.produtos.filter(p => p.id !== id);
+    this._salvar(db);
+  }
+};

@@ -1,4 +1,4 @@
-const CHAVE_CARRINHO_LOCAL = 'mimun_carrinho_vitrine_v1';
+const CHAVE_CARRINHO_LOCAL = 'mimus_carrinho_vitrine_v1';
 
 const Vitrine = {
   dados: null,
@@ -40,6 +40,21 @@ const Vitrine = {
     }
   },
 
+  limparCarrinhoAposEnvio() {
+    this.carrinho = [];
+    this.salvarCarrinhoLocal();
+
+    const recebedorInput = document.getElementById('pedido-recebedor');
+    const enderecoInput = document.getElementById('pedido-endereco');
+    const pagamentoInput = document.getElementById('pedido-pagamento');
+    if (recebedorInput) recebedorInput.value = '';
+    if (enderecoInput) enderecoInput.value = '';
+    if (pagamentoInput) pagamentoInput.value = 'PIX';
+
+    this.fecharCarrinho();
+    this.atualizarCarrinhoUI();
+  },
+
   obterWhatsappAtivo() {
     if (this.dados && this.dados.config && this.dados.config.whatsapp) {
       return String(this.dados.config.whatsapp).replace(/\D/g, '');
@@ -70,7 +85,7 @@ const Vitrine = {
     if (subtituloEl) subtituloEl.textContent = CONFIG_LOJA.bannerSubtitulo || '';
 
     const whatsappNumero = this.obterWhatsappAtivo();
-    const linkWpp = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Olá! Vim pelo site da Mimun Cestaria e gostaria de tirar uma dúvida.')}`;
+    const linkWpp = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Olá! Vim pelo site da Mimus Cestaria e gostaria de tirar uma dúvida.')}`;
     const btnTopo = document.getElementById('btn-wpp-topo');
     if (btnTopo) btnTopo.href = linkWpp;
 
@@ -450,7 +465,7 @@ const Vitrine = {
 
     this.limparErroCarrinho();
 
-    let mensagem = `*NOVO PEDIDO - MIMUN CESTARIA*\n\n`;
+    let mensagem = `*NOVO PEDIDO - MIMUS CESTARIA*\n\n`;
     let totalGeral = 0;
 
     this.carrinho.forEach((item, index) => {
@@ -476,6 +491,7 @@ const Vitrine = {
     const whatsappNumero = this.obterWhatsappAtivo();
     const url = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
     window.open(url, '_blank', 'noopener');
+    this.limparCarrinhoAposEnvio();
   }
 };
 

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestão de Catálogo | Mimun Cestaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+
+  <header class="topo-admin">
+    <div class="container">
+      <h1 style="font-size:1.25rem; font-weight:900;">Painel Administrativo - Mimun Cestaria</h1>
+      <div style="display:flex; gap:10px;">
+        <a href="index.html" target="_blank" class="btn btn-destaque">Ver Vitrine</a>
+        <button onclick="Admin.sair()" class="btn btn-secundario">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="abas-admin">
+      <button class="aba-btn ativa" onclick="Admin.trocarAba('aba-produtos', this)">Produtos (Cestas)</button>
+      <button class="aba-btn" onclick="Admin.trocarAba('aba-categorias', this)">Categorias</button>
+      <button class="aba-btn" onclick="Admin.trocarAba('aba-subprodutos', this)">Subprodutos</button>
+      <button class="aba-btn" onclick="Admin.trocarAba('aba-adicionais', this)">Adicionais (com Valor)</button>
+    </nav>
+
+    <!-- ABA 1: PRODUTOS -->
+    <section id="aba-produtos" class="secao-admin ativa">
+      <h2 style="margin-bottom:16px; color:var(--cor-primaria);">Cadastrar / Editar Produto</h2>
+      <form id="form-produto">
+        <input type="hidden" id="prod-id">
+        <div class="grid-2-col">
+          <div class="campo-form">
+            <label for="prod-nome">Nome da Cesta *</label>
+            <input type="text" id="prod-nome" class="input-padrao" required>
+          </div>
+          <div class="campo-form">
+            <label for="prod-categoria">Categoria *</label>
+            <select id="prod-categoria" class="select-padrao" required></select>
+          </div>
+          <div class="campo-form">
+            <label for="prod-preco">Valor Base (R$) *</label>
+            <input type="number" step="0.01" id="prod-preco" class="input-padrao" required>
+          </div>
+          <div class="campo-form">
+            <label for="prod-imagem">URL da Imagem (https://...) *</label>
+            <input type="url" id="prod-imagem" class="input-padrao" placeholder="Cole o link direto da imagem" required>
+          </div>
+        </div>
+
+        <div class="campo-form">
+          <label for="prod-desc">Descrição do Produto *</label>
+          <textarea id="prod-desc" class="input-padrao" rows="2" required></textarea>
+        </div>
+
+        <div class="grid-2-col">
+          <div class="campo-form">
+            <label>Subprodutos inclusos nesta cesta:</label>
+            <div id="check-subprodutos-inclusos" class="lista-checks"></div>
+          </div>
+          <div class="campo-form">
+            <label>Adicionais permitidos neste produto:</label>
+            <div id="check-adicionais-produto" class="lista-checks"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primario">Salvar Produto</button>
+      </form>
+
+      <h3 style="margin-top:32px; color:var(--cor-primaria);">Produtos Cadastrados na Vitrine</h3>
+      <div style="overflow-x:auto;">
+        <table class="tabela-admin">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Valor</th>
+              <th>Status Vitrine</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-produtos-corpo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 2: CATEGORIAS -->
+    <section id="aba-categorias" class="secao-admin">
+      <h2 style="margin-bottom:16px; color:var(--cor-primaria);">Gerenciar Categorias</h2>
+      <form id="form-categoria" style="display:flex; gap:10px; max-width:500px;">
+        <input type="text" id="cat-nome" class="input-padrao" placeholder="Ex: Dia das Mães" required>
+        <button type="submit" class="btn btn-primario">Adicionar</button>
+      </form>
+      <table class="tabela-admin">
+        <thead><tr><th>Nome da Categoria</th><th>Ação</th></tr></thead>
+        <tbody id="tabela-categorias-corpo"></tbody>
+      </table>
+    </section>
+
+    <!-- ABA 3: SUBPRODUTOS -->
+    <section id="aba-subprodutos" class="secao-admin">
+      <h2 style="margin-bottom:16px; color:var(--cor-primaria);">Menu de Subprodutos (Itens internos das cestas)</h2>
+      <form id="form-subproduto" style="display:flex; gap:10px; max-width:500px;">
+        <input type="text" id="sub-nome" class="input-padrao" placeholder="Ex: Suco de Uva Integral 300ml" required>
+        <button type="submit" class="btn btn-primario">Cadastrar</button>
+      </form>
+      <table class="tabela-admin">
+        <thead><tr><th>Subproduto</th><th>Ação</th></tr></thead>
+        <tbody id="tabela-subprodutos-corpo"></tbody>
+      </table>
+    </section>
+
+    <!-- ABA 4: ADICIONAIS -->
+    <section id="aba-adicionais" class="secao-admin">
+      <h2 style="margin-bottom:16px; color:var(--cor-primaria);">Menu de Adicionais (Aumentam o valor da cesta)</h2>
+      <form id="form-adicional" class="grid-2-col" style="max-width:650px; align-items:end;">
+        <div class="campo-form" style="margin:0;">
+          <label for="add-nome">Nome do Adicional *</label>
+          <input type="text" id="add-nome" class="input-padrao" placeholder="Ex: Urso de Pelúcia" required>
+        </div>
+        <div class="campo-form" style="margin:0;">
+          <label for="add-valor">Valor de Acréscimo (R$) *</label>
+          <input type="number" step="0.01" id="add-valor" class="input-padrao" placeholder="35.00" required>
+        </div>
+        <button type="submit" class="btn btn-primario">Salvar Adicional</button>
+      </form>
+      <table class="tabela-admin">
+        <thead><tr><th>Adicional</th><th>Valor</th><th>Ação</th></tr></thead>
+        <tbody id="tabela-adicionais-corpo"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/seguranca.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

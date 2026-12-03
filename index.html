@@ -17,9 +17,14 @@
       <a href="#vitrine" class="logo-area" aria-label="Mimun Cestaria">
         <img id="logo-loja" src="ico1.png" alt="Logotipo Mimun Cestaria">
       </a>
-      <a id="btn-wpp-topo" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-wpp-topo">
-        WhatsApp
-      </a>
+      <div class="acoes-header-vitrine">
+        <a id="btn-ig-topo" href="https://www.instagram.com/mimus_cestaria?gwpx=ZWY2bzF2Mnk3ZXhl" target="_blank" rel="noopener" class="btn btn-instagram btn-ig-topo">
+          Instagram
+        </a>
+        <a id="btn-wpp-topo" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-wpp-topo">
+          WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
@@ -42,8 +47,11 @@
   <!-- Modal de Personalização do Produto -->
   <div id="modal-produto" class="modal-backdrop">
     <div class="modal-box">
-      <button type="button" class="modal-fechar" onclick="Vitrine.fecharModalProduto()">Fechar</button>
-      <h2 id="modal-titulo" style="color: var(--cor-primaria); font-weight: 900;"></h2>
+      <div class="modal-topo-produto">
+        <span class="modal-rotulo-produto">Produto:</span>
+        <button type="button" class="modal-fechar" onclick="Vitrine.fecharModalProduto()">Fechar</button>
+      </div>
+      <h2 id="modal-titulo" class="modal-titulo-produto"></h2>
       <p id="modal-desc" style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-top: 6px;"></p>
 
       <div class="grupo-opcao">
@@ -77,6 +85,9 @@
       🛒
       <span id="badge-carrinho" class="badge-carrinho">0</span>
     </button>
+    <a id="btn-flutuante-ig" href="https://www.instagram.com/mimus_cestaria?gwpx=ZWY2bzF2Mnk3ZXhl" target="_blank" rel="noopener" class="btn-flutuante btn-flutuante-ig" aria-label="Instagram da Loja">
+      📷
+    </a>
     <a id="btn-flutuante-wpp" href="#" target="_blank" rel="noopener" class="btn-flutuante btn-flutuante-wpp" aria-label="WhatsApp">
       💬
     </a>
@@ -121,7 +132,6 @@
       </div>
     </div>
 
-    <!-- Caixa flutuante de Total Geral + Botão WhatsApp sempre visível acima da barra do celular -->
     <div id="acao-flutuante-carrinho" class="carrinho-acao-flutuante" style="display: none;">
       <div class="carrinho-total-linha">
         <span>Total Geral:</span>
@@ -136,7 +146,10 @@
   <footer class="rodape-oficial">
     <p>&copy; 2026 Mimun Cestaria - Todos os direitos reservados.</p>
     <p style="margin-top: 6px;">
-      Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noopener">CS Code Solutions</a>
+      <a href="https://www.instagram.com/mimus_cestaria?gwpx=ZWY2bzF2Mnk3ZXhl" target="_blank" rel="noopener">Instagram @mimus_cestaria</a>
+    </p>
+    <p style="margin-top: 6px;">
+      Powered by <a href="https://cs-code-solutions.vercel.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAV-gXtleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp8xxKjR-5PrVlcYoyzGYcHKUM5xhJTLwz7vbSA64F1--Xl65beq2OW1h5vmt_aem_ZUAaZvFYeRlHGeIyuprgGw" target="_blank" rel="noopener">CS Code Solutions</a>
     </p>
   </footer>
 

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mimun Cestaria | Cestas Artesanais e Presentes Personalizados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/vitrine.css">
+</head>
+<body>
+
+  <header class="header-vitrine">
+    <div class="container header-conteudo">
+      <div class="logo-area">
+        <img id="logo-loja" src="" alt="Logotipo Mimun Cestaria">
+        <span>Mimun Cestaria</span>
+      </div>
+      <a id="btn-wpp-topo" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        Falar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <section id="banner-hero" class="banner-principal">
+    <div class="banner-overlay"></div>
+    <div class="container">
+      <div class="banner-texto">
+        <h1 id="banner-titulo"></h1>
+        <p id="banner-subtitulo"></p>
+        <a href="#vitrine" class="btn btn-destaque">Ver Cestas Disponíveis</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="vitrine" class="container">
+    <div id="filtros-categorias" class="filtros-categorias"></div>
+    <div id="grade-produtos" class="grade-produtos"></div>
+  </main>
+
+  <!-- Modal de Personalização do Produto -->
+  <div id="modal-produto" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-fechar" onclick="Vitrine.fecharModalProduto()">X</button>
+      <h2 id="modal-titulo" style="color: var(--cor-primaria); font-weight: 900;"></h2>
+      <p id="modal-desc" style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-top: 6px;"></p>
+
+      <div class="grupo-opcao">
+        <h4>1. Escolha ou altere o Balão da Cesta</h4>
+        <select id="select-balao" class="select-padrao"></select>
+      </div>
+
+      <div class="grupo-opcao">
+        <h4>2. Itens da Cesta (você pode substituir os subprodutos)</h4>
+        <div id="lista-troca-subprodutos"></div>
+      </div>
+
+      <div class="grupo-opcao">
+        <h4>3. Adicionais Opcionais (alteram o valor final)</h4>
+        <div id="lista-adicionais-modal"></div>
+      </div>
+
+      <div style="margin-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <span style="font-size: 0.8rem; color: var(--cor-texto-suave);">Total do item:</span>
+          <div id="modal-preco-total" style="font-size: 1.35rem; font-weight: 900; color: var(--cor-primaria);">R$ 0,00</div>
+        </div>
+        <button class="btn btn-primario" onclick="Vitrine.confirmarAdicaoCarrinho()">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botões Flutuantes no Canto -->
+  <div class="flutuantes-canto">
+    <button class="btn-flutuante btn-flutuante-carrinho" onclick="Vitrine.abrirCarrinho()" aria-label="Abrir Carrinho">
+      🛒
+      <span id="badge-carrinho" class="badge-carrinho">0</span>
+    </button>
+    <a id="btn-flutuante-wpp" href="#" target="_blank" rel="noopener" class="btn-flutuante btn-flutuante-wpp" aria-label="WhatsApp">
+      💬
+    </a>
+  </div>
+
+  <!-- Carrinho Flutuante Lateral -->
+  <aside id="drawer-carrinho" class="drawer-carrinho">
+    <div class="drawer-topo">
+      <h3 style="font-weight: 900;">Seu Carrinho</h3>
+      <button onclick="Vitrine.fecharCarrinho()" style="background:none; border:none; color:#fff; font-weight:900; font-size:1.2rem; cursor:pointer;">X</button>
+    </div>
+
+    <div class="drawer-corpo">
+      <div id="itens-carrinho-lista"></div>
+
+      <div id="form-entrega-carrinho" style="margin-top: 18px; display: none;">
+        <h4 style="color: var(--cor-primaria); margin-bottom: 10px;">Dados para Entrega</h4>
+        
+        <div class="campo-form">
+          <label for="pedido-recebedor">Nome de quem vai receber *</label>
+          <input type="text" id="pedido-recebedor" class="input-padrao" placeholder="Ex: Maria Silva">
+        </div>
+
+        <div class="campo-form">
+          <label for="pedido-endereco">Endereço completo de entrega *</label>
+          <textarea id="pedido-endereco" class="input-padrao" rows="2" placeholder="Rua, número, bairro, complemento e cidade"></textarea>
+        </div>
+
+        <div class="campo-form">
+          <label for="pedido-pagamento">Forma de pagamento *</label>
+          <select id="pedido-pagamento" class="select-padrao">
+            <option value="PIX">PIX</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <div class="aviso-whatsapp-pedido">
+          <strong>Importante:</strong> Qualquer dúvida, frase para cartão ou informação adicional deverá ser enviada na <strong>mensagem seguinte do WhatsApp</strong> logo após o envio deste pedido.
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-rodape">
+      <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 1.15rem; margin-bottom: 12px;">
+        <span>Total Geral:</span>
+        <span id="carrinho-total-geral" style="color: var(--cor-primaria);">R$ 0,00</span>
+      </div>
+      <button class="btn btn-whatsapp" style="width: 100%;" onclick="Vitrine.finalizarPedidoWhatsApp()">
+        Finalizar Pedido no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <footer class="rodape-oficial">
+    <p>&copy; 2026 Mimun Cestaria - Todos os direitos reservados.</p>
+    <p style="margin-top: 6px;">
+      Powered by <a href="https://www.instagram.com/cs_code_solutions?exln=Ym1mNDMzYTYxa3d6" target="_blank" rel="noopener">CS Code Solutions</a>
+    </p>
+  </footer>
+
+  <script src="js/seguranca.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/vitrine.js"></script>
+</body>
+</html>

@@ -17,22 +17,25 @@
 
 .topo-login-logo {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
 .topo-login-logo img {
-  width: 54px;
-  height: 54px;
+  width: auto;
+  max-width: 220px;
+  height: 92px;
   object-fit: contain;
-  border-radius: 10px;
+  display: block;
 }
 
 .box-login h1 {
   font-size: 1.35rem;
   color: var(--cor-primaria);
-  margin: 0 0 4px;
+  margin: 0;
 }
 
 .campo-form {
@@ -55,6 +58,73 @@
   font-size: 0.95rem;
   background: var(--cor-branco);
   color: var(--cor-texto);
+}
+
+/* Pré-visualização de imagem compactada */
+.preview-upload-box {
+  margin-top: 10px;
+  border: 1px dashed var(--cor-borda);
+  background: var(--cor-secundaria);
+  border-radius: 8px;
+  padding: 10px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-upload-box.visivel {
+  display: flex;
+}
+
+.preview-upload-box img {
+  width: 84px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--cor-branco);
+}
+
+.preview-upload-info {
+  font-size: 0.78rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Grid de banners salvos no admin */
+.grid-banners-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.card-banner-admin {
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cor-secundaria);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-banner-admin img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-banner-corpo {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-banner-nome {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--cor-primaria);
 }
 
 /* Painel Administrativo */

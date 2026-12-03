@@ -42,7 +42,7 @@
   <!-- Modal de Personalização do Produto -->
   <div id="modal-produto" class="modal-backdrop">
     <div class="modal-box">
-      <button type="button" class="modal-fechar" onclick="Vitrine.fecharModalProduto()">X</button>
+      <button type="button" class="modal-fechar" onclick="Vitrine.fecharModalProduto()">Fechar</button>
       <h2 id="modal-titulo" style="color: var(--cor-primaria); font-weight: 900;"></h2>
       <p id="modal-desc" style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-top: 6px;"></p>
 
@@ -86,7 +86,7 @@
   <aside id="drawer-carrinho" class="drawer-carrinho" aria-label="Carrinho de compras">
     <div class="drawer-topo">
       <h3 style="font-weight: 900;">Seu Carrinho</h3>
-      <button type="button" onclick="Vitrine.fecharCarrinho()" class="drawer-btn-fechar" aria-label="Fechar carrinho">X</button>
+      <button type="button" onclick="Vitrine.fecharCarrinho()" class="drawer-btn-fechar" aria-label="Fechar carrinho">Fechar</button>
     </div>
 
     <div class="drawer-corpo">
@@ -119,17 +119,17 @@
           <strong>Importante:</strong> Qualquer dúvida, frase para cartão ou informação adicional deverá ser enviada na <strong>mensagem seguinte do WhatsApp</strong> logo após o envio deste pedido.
         </div>
       </div>
+    </div>
 
-      <!-- Caixa flutuante de Total Geral + Botão WhatsApp com folga acima da barra do celular -->
-      <div id="acao-flutuante-carrinho" class="carrinho-acao-flutuante" style="display: none;">
-        <div class="carrinho-total-linha">
-          <span>Total Geral:</span>
-          <span id="carrinho-total-geral" style="color: var(--cor-primaria);">R$ 0,00</span>
-        </div>
-        <button type="button" class="btn btn-whatsapp btn-finalizar-wpp" onclick="Vitrine.finalizarPedidoWhatsApp()">
-          Finalizar Pedido no WhatsApp
-        </button>
+    <!-- Caixa flutuante de Total Geral + Botão WhatsApp sempre visível e acima da barra do celular -->
+    <div id="acao-flutuante-carrinho" class="carrinho-acao-flutuante" style="display: none;">
+      <div class="carrinho-total-linha">
+        <span>Total Geral:</span>
+        <span id="carrinho-total-geral" style="color: var(--cor-primaria);">R$ 0,00</span>
       </div>
+      <button type="button" class="btn btn-whatsapp btn-finalizar-wpp" onclick="Vitrine.finalizarPedidoWhatsApp()">
+        Finalizar Pedido no WhatsApp
+      </button>
     </div>
   </aside>
 

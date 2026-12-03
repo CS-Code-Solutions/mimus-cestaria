@@ -1,3 +1,5 @@
+const CHAVE_CARRINHO_LOCAL = 'mimun_carrinho_vitrine_v1';
+
 const Vitrine = {
   dados: null,
   categoriaAtiva: 'todas',
@@ -7,12 +9,35 @@ const Vitrine = {
   timerBanner: null,
 
   async iniciar() {
+    this.carregarCarrinhoSalvo();
     this.dados = await BancoDados.listarTudo();
     this.configurarTopo();
     this.iniciarCarrosselBanner();
     this.renderizarCategorias();
     this.renderizarProdutos();
     this.atualizarCarrinhoUI();
+  },
+
+  carregarCarrinhoSalvo() {
+    try {
+      const salvo = localStorage.getItem(CHAVE_CARRINHO_LOCAL);
+      if (!salvo) {
+        this.carrinho = [];
+        return;
+      }
+      const parsed = JSON.parse(salvo);
+      this.carrinho = Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      this.carrinho = [];
+    }
+  },
+
+  salvarCarrinhoLocal() {
+    try {
+      localStorage.setItem(CHAVE_CARRINHO_LOCAL, JSON.stringify(this.carrinho));
+    } catch (err) {
+      // Ignora erro de armazenamento se indisponível
+    }
   },
 
   obterWhatsappAtivo() {
@@ -47,15 +72,11 @@ const Vitrine = {
     const whatsappNumero = this.obterWhatsappAtivo();
     const linkWpp = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Olá! Vim pelo site da Mimun Cestaria e gostaria de tirar uma dúvida.')}`;
     const btnTopo = document.getElementById('btn-wpp-topo');
-    const btnFlutuanteWpp = document.getElementById('btn-flutuante-wpp');
     if (btnTopo) btnTopo.href = linkWpp;
-    if (btnFlutuanteWpp) btnFlutuanteWpp.href = linkWpp;
 
     const linkIg = this.obterInstagramAtivo();
-    const btnIgTopo = document.getElementById('btn-ig-topo');
-    const btnFlutuanteIg = document.getElementById('btn-flutuante-ig');
-    if (btnIgTopo) btnIgTopo.href = linkIg;
-    if (btnFlutuanteIg) btnFlutuanteIg.href = linkIg;
+    const btnIgRodape = document.getElementById('btn-ig-rodape');
+    if (btnIgRodape) btnIgRodape.href = linkIg;
   },
 
   iniciarCarrosselBanner() {
@@ -293,12 +314,14 @@ const Vitrine = {
       valorTotal: valorFinalItem
     });
 
+    this.salvarCarrinhoLocal();
     this.fecharModalProduto();
     this.abrirCarrinho();
   },
 
   removerDoCarrinho(uid) {
     this.carrinho = this.carrinho.filter(item => item.uid !== uid);
+    this.salvarCarrinhoLocal();
     this.atualizarCarrinhoUI();
   },
 

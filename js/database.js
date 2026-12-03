@@ -8,9 +8,13 @@ const CONFIG_LOJA = {
 };
 
 const CHAVE_DB = 'mimun_cestaria_db_v2';
+const CHAVE_WHATSAPP_LOCAL = 'mimun_whatsapp_numero';
 
 // Dados iniciais de exemplo para a vitrine já abrir funcional
 const DADOS_INICIAIS = {
+  config: {
+    whatsapp: CONFIG_LOJA.whatsapp
+  },
   banners: [
     {
       id: 'ban_1',
@@ -68,25 +72,75 @@ const DADOS_INICIAIS = {
 
 /**
  * CAMADA DE ABSTRAÇÃO DE BANCO DE DADOS
- * Para integrar Firebase Firestore no futuro, substitua apenas os métodos abaixo
- * por chamadas async getDocs / setDoc / updateDoc / deleteDoc mantendo o mesmo retorno.
+ * Mantém sincronização entre localStorage e a estrutura de dados (config.whatsapp),
+ * permitindo migrar para Firestore/API mantendo o mesmo formato de retorno.
  */
 const BancoDados = {
+  _limparNumero(numero) {
+    return String(numero || '').replace(/\D/g, '');
+  },
+
   _carregar() {
     const salvo = localStorage.getItem(CHAVE_DB);
+    const wppLocal = this._limparNumero(localStorage.getItem(CHAVE_WHATSAPP_LOCAL));
+
     if (!salvo) {
-      localStorage.setItem(CHAVE_DB, JSON.stringify(DADOS_INICIAIS));
-      return JSON.parse(JSON.stringify(DADOS_INICIAIS));
+      const inicial = JSON.parse(JSON.stringify(DADOS_INICIAIS));
+      inicial.config = {
+        whatsapp: wppLocal || this._limparNumero(CONFIG_LOJA.whatsapp)
+      };
+      localStorage.setItem(CHAVE_DB, JSON.stringify(inicial));
+      if (inicial.config.whatsapp) {
+        localStorage.setItem(CHAVE_WHATSAPP_LOCAL, inicial.config.whatsapp);
+      }
+      return inicial;
     }
+
     const parsed = JSON.parse(salvo);
     if (!Array.isArray(parsed.banners)) {
       parsed.banners = JSON.parse(JSON.stringify(DADOS_INICIAIS.banners));
     }
+
+    const wppDb = parsed.config && parsed.config.whatsapp
+      ? this._limparNumero(parsed.config.whatsapp)
+      : '';
+    const wppAtivo = wppLocal || wppDb || this._limparNumero(CONFIG_LOJA.whatsapp);
+
+    parsed.config = Object.assign({}, parsed.config || {}, { whatsapp: wppAtivo });
+    if (wppAtivo) {
+      localStorage.setItem(CHAVE_WHATSAPP_LOCAL, wppAtivo);
+    }
+
     return parsed;
   },
 
   _salvar(dados) {
+    const wppAtivo = dados.config && dados.config.whatsapp
+      ? this._limparNumero(dados.config.whatsapp)
+      : this._limparNumero(localStorage.getItem(CHAVE_WHATSAPP_LOCAL) || CONFIG_LOJA.whatsapp);
+
+    dados.config = Object.assign({}, dados.config || {}, { whatsapp: wppAtivo });
     localStorage.setItem(CHAVE_DB, JSON.stringify(dados));
+    if (wppAtivo) {
+      localStorage.setItem(CHAVE_WHATSAPP_LOCAL, wppAtivo);
+    }
+  },
+
+  obterWhatsapp() {
+    const db = this._carregar();
+    return this._limparNumero(
+      localStorage.getItem(CHAVE_WHATSAPP_LOCAL) ||
+      (db.config && db.config.whatsapp) ||
+      CONFIG_LOJA.whatsapp
+    );
+  },
+
+  async salvarWhatsapp(numero) {
+    const limpo = this._limparNumero(numero);
+    const db = this._carregar();
+    db.config = Object.assign({}, db.config || {}, { whatsapp: limpo });
+    this._salvar(db);
+    return limpo;
   },
 
   async listarTudo() {

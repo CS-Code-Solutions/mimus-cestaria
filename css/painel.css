@@ -1,0 +1,148 @@
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.box-login {
+  background: var(--cor-branco);
+  padding: 32px 24px;
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+  width: 100%;
+  max-width: 420px;
+}
+
+.topo-login-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.topo-login-logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.box-login h1 {
+  font-size: 1.35rem;
+  color: var(--cor-primaria);
+  margin: 0 0 4px;
+}
+
+.campo-form {
+  margin-bottom: 14px;
+}
+
+.campo-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.input-padrao,
+.select-padrao {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--cor-branco);
+  color: var(--cor-texto);
+}
+
+/* Painel Administrativo */
+.topo-admin {
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: 16px 0;
+}
+
+.topo-admin .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.abas-admin {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 24px 0;
+  border-bottom: 2px solid var(--cor-borda);
+  padding-bottom: 8px;
+}
+
+.aba-btn {
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.aba-btn.ativa {
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.secao-admin {
+  display: none;
+  background: var(--cor-branco);
+  padding: 24px;
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+}
+
+.secao-admin.ativa {
+  display: block;
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.tabela-admin th,
+.tabela-admin td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  background: var(--cor-secundaria);
+  padding: 12px;
+  border-radius: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.item-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}

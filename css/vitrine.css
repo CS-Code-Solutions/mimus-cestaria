@@ -26,30 +26,17 @@
 .logo-area img {
   height: 64px;
   width: auto;
-  max-width: 205px;
+  max-width: 220px;
   object-fit: contain;
   display: block;
 }
 
-.acoes-header-vitrine {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-
-.btn-wpp-topo,
-.btn-ig-topo {
-  padding: 7px 10px;
-  font-size: 0.75rem;
-  min-height: 36px;
+.btn-wpp-topo {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  min-height: 38px;
   white-space: nowrap;
-}
-
-.btn-instagram {
-  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
-  color: var(--cor-branco);
-  border: none;
+  flex: 0 0 auto;
 }
 
 /* Banner */
@@ -315,7 +302,7 @@
   cursor: pointer;
 }
 
-/* Botões Flutuantes (WhatsApp + Instagram + Carrinho) */
+/* Botão Flutuante Apenas do Carrinho */
 .flutuantes-canto {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -341,14 +328,6 @@
   font-weight: 900;
   font-size: 1.15rem;
   text-decoration: none;
-}
-
-.btn-flutuante-wpp {
-  background-color: var(--cor-sucesso);
-}
-
-.btn-flutuante-ig {
-  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
 }
 
 .btn-flutuante-carrinho {
@@ -489,17 +468,56 @@
   font-size: 0.92rem;
 }
 
+/* Rodapé: botão quadrado de canto arredondado no estilo do site */
+.rodape-vitrine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rodape-acoes-vitrine {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-ig-rodape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: var(--sombra-card);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-ig-rodape:hover {
+  transform: translateY(-2px);
+  background-color: var(--cor-secundaria);
+}
+
+.rodape-assinatura {
+  margin: 0;
+}
+
 @media (max-width: 480px) {
   .logo-area img {
-    height: 54px;
-    max-width: 165px;
+    height: 58px;
+    max-width: 205px;
   }
 
-  .btn-wpp-topo,
-  .btn-ig-topo {
-    padding: 6px 8px;
-    font-size: 0.72rem;
-    min-height: 34px;
+  .btn-wpp-topo {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    min-height: 36px;
   }
 
   .banner-texto h1 {

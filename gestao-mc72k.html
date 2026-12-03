@@ -26,6 +26,17 @@
   </header>
 
   <main class="container">
+    <section class="card-config-wpp" style="background: var(--cor-branco); border: 1px solid var(--cor-borda); border-radius: var(--raio-borda); padding: 16px; margin: 18px 0; box-shadow: var(--sombra-card);">
+      <h2 style="margin-bottom: 10px; font-size: 1.05rem; color: var(--cor-primaria);">WhatsApp de Atendimento e Pedidos</h2>
+      <form id="form-whatsapp-admin" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+        <div class="campo-form" style="margin: 0; flex: 1 1 240px;">
+          <label for="admin-whatsapp-numero">Número do WhatsApp (com DDI + DDD)</label>
+          <input type="text" id="admin-whatsapp-numero" class="input-padrao" placeholder="Ex: 5551999999999" required>
+        </div>
+        <button type="submit" class="btn btn-primario">Salvar WhatsApp</button>
+      </form>
+    </section>
+
     <nav class="abas-admin">
       <button class="aba-btn ativa" onclick="Admin.trocarAba('aba-produtos', this)">Produtos (Cestas)</button>
       <button class="aba-btn" onclick="Admin.trocarAba('aba-banners', this)">Banner / Carrossel</button>

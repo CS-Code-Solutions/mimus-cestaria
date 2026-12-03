@@ -1,6 +1,6 @@
 const CONFIG_LOJA = {
   nome: 'Mimus Cestaria',
-  whatsapp: '5551999999999', // Substituir pelo número oficial com DDI + DDD
+  whatsapp: '5551982823861', // Número padrão com DDI + DDD (pode ser alterado pelo painel)
   logoUrl: 'ico1.png', // Logotipo oficial
   intervaloCarrosselMs: 4500, // Tempo de troca automática do banner (em ms)
   bannerTitulo: 'Presentes afetivos montados com carinho',

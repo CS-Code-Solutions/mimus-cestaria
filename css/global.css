@@ -3,7 +3,7 @@
   --cor-primaria: #9b111e;      /* Vermelho marsala / vinho do logotipo */
   --cor-secundaria: #f9ecec;    /* Rosa blush suave (fundo do catálogo) */
   --cor-destaque: #c59b52;      /* Dourado de apoio (laços / detalhes) */
-  
+
   --cor-texto: #26191a;
   --cor-texto-suave: #665254;
   --cor-branco: #ffffff;
@@ -93,6 +93,19 @@ input, textarea, select {
   padding: 28px 16px;
   margin-top: 60px;
   font-size: 0.85rem;
+}
+
+.rodape-oficial .btn-ig-rodape {
+  background-color: var(--cor-destaque);
+  color: var(--cor-branco);
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.rodape-oficial .btn-ig-rodape:hover {
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria);
 }
 
 .rodape-oficial a {

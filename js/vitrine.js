@@ -15,6 +15,24 @@ const Vitrine = {
     this.atualizarCarrinhoUI();
   },
 
+  obterWhatsappAtivo() {
+    if (this.dados && this.dados.config && this.dados.config.whatsapp) {
+      return String(this.dados.config.whatsapp).replace(/\D/g, '');
+    }
+    if (typeof BancoDados !== 'undefined' && typeof BancoDados.obterWhatsapp === 'function') {
+      return String(BancoDados.obterWhatsapp()).replace(/\D/g, '');
+    }
+    return String(CONFIG_LOJA.whatsapp || '').replace(/\D/g, '');
+  },
+
+  obterInstagramAtivo() {
+    const padraoIg = 'https://www.instagram.com/mimus_cestaria?gwpx=ZWY2bzF2Mnk3ZXhl';
+    if (this.dados && this.dados.config && this.dados.config.instagramUrl) {
+      return this.dados.config.instagramUrl;
+    }
+    return CONFIG_LOJA.instagramUrl || padraoIg;
+  },
+
   configurarTopo() {
     const logoEl = document.getElementById('logo-loja');
     if (logoEl && CONFIG_LOJA.logoUrl) {
@@ -26,11 +44,18 @@ const Vitrine = {
     if (tituloEl) tituloEl.textContent = CONFIG_LOJA.bannerTitulo || '';
     if (subtituloEl) subtituloEl.textContent = CONFIG_LOJA.bannerSubtitulo || '';
 
-    const linkWpp = `https://wa.me/${CONFIG_LOJA.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da Mimun Cestaria e gostaria de tirar uma dúvida.')}`;
+    const whatsappNumero = this.obterWhatsappAtivo();
+    const linkWpp = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent('Olá! Vim pelo site da Mimun Cestaria e gostaria de tirar uma dúvida.')}`;
     const btnTopo = document.getElementById('btn-wpp-topo');
     const btnFlutuanteWpp = document.getElementById('btn-flutuante-wpp');
     if (btnTopo) btnTopo.href = linkWpp;
     if (btnFlutuanteWpp) btnFlutuanteWpp.href = linkWpp;
+
+    const linkIg = this.obterInstagramAtivo();
+    const btnIgTopo = document.getElementById('btn-ig-topo');
+    const btnFlutuanteIg = document.getElementById('btn-flutuante-ig');
+    if (btnIgTopo) btnIgTopo.href = linkIg;
+    if (btnFlutuanteIg) btnFlutuanteIg.href = linkIg;
   },
 
   iniciarCarrosselBanner() {
@@ -425,7 +450,8 @@ const Vitrine = {
     mensagem += `• Endereço: ${endereco}\n\n`;
     mensagem += `_Observação: Enviarei qualquer dúvida ou informação complementar na mensagem seguinte._`;
 
-    const url = `https://wa.me/${CONFIG_LOJA.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    const whatsappNumero = this.obterWhatsappAtivo();
+    const url = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
     window.open(url, '_blank', 'noopener');
   }
 };

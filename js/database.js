@@ -2,15 +2,27 @@ const CONFIG_LOJA = {
   nome: 'Mimun Cestaria',
   whatsapp: '5551999999999', // Substituir pelo número oficial com DDI + DDD
   logoUrl: 'ico1.png', // Logotipo oficial
-  bannerUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1350&q=80',
+  intervaloCarrosselMs: 4500, // Tempo de troca automática do banner (em ms)
   bannerTitulo: 'Presentes afetivos montados com carinho',
   bannerSubtitulo: 'Escolha sua cesta, personalize o balão, os itens internos e envie seu pedido direto pelo WhatsApp.'
 };
 
-const CHAVE_DB = 'mimun_cestaria_db_v1';
+const CHAVE_DB = 'mimun_cestaria_db_v2';
 
 // Dados iniciais de exemplo para a vitrine já abrir funcional
 const DADOS_INICIAIS = {
+  banners: [
+    {
+      id: 'ban_1',
+      nome: 'Cestas Especiais de Destaque',
+      imagemUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1350&q=80'
+    },
+    {
+      id: 'ban_2',
+      nome: 'Manhãs e Tardes com Afeto',
+      imagemUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1350&q=80'
+    }
+  ],
   categorias: [
     { id: 'cat_1', nome: 'Café da Manhã' },
     { id: 'cat_2', nome: 'Românticas' },
@@ -47,8 +59,8 @@ const DADOS_INICIAIS = {
       imagemUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80',
       disponivel: true,
       balaoPadrao: 'Balão Bubble Transparente com Confete Dourado',
-      subprodutosIds: ['sub_1', 'sub_4', 'sub_6'], // Itens que compõem a cesta
-      subprodutosTrocaIds: ['sub_1', 'sub_2', 'sub_3', 'sub_4', 'sub_5', 'sub_6', 'sub_7'], // Opções permitidas para troca
+      subprodutosIds: ['sub_1', 'sub_4', 'sub_6'],
+      subprodutosTrocaIds: ['sub_1', 'sub_2', 'sub_3', 'sub_4', 'sub_5', 'sub_6', 'sub_7'],
       adicionaisIds: ['add_1', 'add_2', 'add_3', 'add_4']
     }
   ]
@@ -66,7 +78,11 @@ const BancoDados = {
       localStorage.setItem(CHAVE_DB, JSON.stringify(DADOS_INICIAIS));
       return JSON.parse(JSON.stringify(DADOS_INICIAIS));
     }
-    return JSON.parse(salvo);
+    const parsed = JSON.parse(salvo);
+    if (!Array.isArray(parsed.banners)) {
+      parsed.banners = JSON.parse(JSON.stringify(DADOS_INICIAIS.banners));
+    }
+    return parsed;
   },
 
   _salvar(dados) {
@@ -75,6 +91,24 @@ const BancoDados = {
 
   async listarTudo() {
     return this._carregar();
+  },
+
+  async salvarBanner(banner) {
+    const db = this._carregar();
+    if (banner.id) {
+      const idx = db.banners.findIndex(b => b.id === banner.id);
+      if (idx !== -1) db.banners[idx] = banner;
+    } else {
+      banner.id = 'ban_' + Date.now();
+      db.banners.push(banner);
+    }
+    this._salvar(db);
+  },
+
+  async excluirBanner(id) {
+    const db = this._carregar();
+    db.banners = db.banners.filter(b => b.id !== id);
+    this._salvar(db);
   },
 
   async salvarCategoria(nome) {

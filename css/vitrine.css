@@ -255,12 +255,13 @@
   top: 16px;
   right: 16px;
   background: var(--cor-secundaria);
-  border: none;
-  padding: 6px 12px;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  padding: 7px 14px;
   min-height: 36px;
-  border-radius: 8px;
-  font-weight: 900;
-  font-size: 0.82rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 
@@ -392,14 +393,14 @@
 }
 
 .drawer-btn-fechar {
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--cor-branco);
   font-weight: 700;
-  font-size: 0.85rem;
-  padding: 6px 12px;
+  font-size: 0.8rem;
+  padding: 7px 14px;
   min-height: 36px;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
 }
 
@@ -408,7 +409,7 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 14px 16px calc(185px + env(safe-area-inset-bottom, 0px));
+  padding: 14px 16px calc(190px + env(safe-area-inset-bottom, 0px));
 }
 
 .item-carrinho {
@@ -441,13 +442,13 @@
   right: 12px;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   width: min(406px, calc(100vw - 24px));
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.99);
   backdrop-filter: blur(8px);
   border: 1px solid var(--cor-primaria);
-  box-shadow: 0 10px 26px rgba(155, 17, 30, 0.24);
+  box-shadow: 0 12px 28px rgba(155, 17, 30, 0.26);
   border-radius: 14px;
   padding: 12px 14px;
-  z-index: 970;
+  z-index: 1000;
 }
 
 .carrinho-total-linha {

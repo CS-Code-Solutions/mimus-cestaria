@@ -7,12 +7,20 @@ const Admin = {
 
   async iniciar() {
     this.dados = await BancoDados.listarTudo();
+    this.carregarWhatsapp();
     this.renderizarCategorias();
     this.renderizarSubprodutos();
     this.renderizarAdicionais();
     this.renderizarFormularioProduto();
     this.renderizarTabelaProdutos();
     this.renderizarBanners();
+  },
+
+  carregarWhatsapp() {
+    const inputWpp = document.getElementById('admin-whatsapp-numero');
+    if (inputWpp) {
+      inputWpp.value = BancoDados.obterWhatsapp();
+    }
   },
 
   trocarAba(idAba, btn) {
@@ -251,6 +259,23 @@ const Admin = {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 };
+
+// Salvar número de WhatsApp no localStorage e na estrutura de dados
+document.getElementById('form-whatsapp-admin').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inputWpp = document.getElementById('admin-whatsapp-numero');
+  const numeroLimpo = inputWpp ? inputWpp.value.replace(/\D/g, '') : '';
+
+  if (numeroLimpo.length < 10) {
+    alert('Informe um número de WhatsApp válido com DDI + DDD (ex: 5551999999999).');
+    return;
+  }
+
+  await BancoDados.salvarWhatsapp(numeroLimpo);
+  Admin.dados = await BancoDados.listarTudo();
+  inputWpp.value = numeroLimpo;
+  alert('Número de WhatsApp salvo com sucesso!');
+});
 
 // Upload e compactação automática da imagem do produto
 document.getElementById('prod-imagem-arquivo').addEventListener('change', async (e) => {

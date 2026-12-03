@@ -163,7 +163,6 @@ const Vitrine = {
     document.getElementById('modal-titulo').textContent = prod.nome;
     document.getElementById('modal-desc').textContent = prod.descricao;
 
-    // 1. Balões
     const selectBalao = document.getElementById('select-balao');
     selectBalao.innerHTML = '';
     (this.dados.baloes || []).forEach(balao => {
@@ -174,7 +173,6 @@ const Vitrine = {
       selectBalao.appendChild(opt);
     });
 
-    // 2. Subprodutos cadastrados dentro do produto com opção de troca
     const listaSub = document.getElementById('lista-troca-subprodutos');
     listaSub.innerHTML = '';
     const opcoesTroca = (prod.subprodutosTrocaIds && prod.subprodutosTrocaIds.length > 0)
@@ -208,7 +206,6 @@ const Vitrine = {
       });
     }
 
-    // 3. Adicionais cadastrados com nome e valor
     const listaAdd = document.getElementById('lista-adicionais-modal');
     listaAdd.innerHTML = '';
     const adicionaisDisponiveis = (this.dados.adicionais || []).filter(a => (prod.adicionaisIds || []).includes(a.id));

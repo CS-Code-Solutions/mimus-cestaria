@@ -102,13 +102,19 @@ const Vitrine = {
       const seloHtml = !prod.disponivel ? `<span class="selo-indisponivel">Indisponível</span>` : '';
       const btnTexto = prod.disponivel ? 'Adicionar ao Carrinho' : 'Indisponível';
       const btnClasse = prod.disponivel ? 'btn-primario' : 'btn-secundario';
+      const imgSegura = Seguranca.sanitizarTexto(prod.imagemUrl);
+      const nomeSeguro = Seguranca.sanitizarTexto(prod.nome);
 
       card.innerHTML = `
         ${seloHtml}
-        <img class="card-img" src="${Seguranca.sanitizarTexto(prod.imagemUrl)}" alt="${Seguranca.sanitizarTexto(prod.nome)}" loading="lazy">
+        <img class="card-img" src="${imgSegura}" alt="${nomeSeguro}" loading="lazy">
+        <div class="miniatura-vitrine-box">
+          <img class="miniatura-vitrine-img" src="${imgSegura}" alt="Miniatura de ${nomeSeguro}" loading="lazy">
+          <span class="miniatura-vitrine-texto">Pré-visualização em miniatura • ${prod.disponivel ? 'Toque para personalizar' : 'Indisponível'}</span>
+        </div>
         <div class="card-corpo">
           <span class="card-categoria-tag">${Seguranca.sanitizarTexto(cat ? cat.nome : 'Cesta')}</span>
-          <h3 class="card-titulo">${Seguranca.sanitizarTexto(prod.nome)}</h3>
+          <h3 class="card-titulo">${nomeSeguro}</h3>
           <p class="card-desc">${Seguranca.sanitizarTexto(prod.descricao)}</p>
           <div class="card-rodape">
             <span class="card-preco">${this.formatarMoeda(prod.preco)}</span>
@@ -120,7 +126,8 @@ const Vitrine = {
       `;
 
       if (prod.disponivel) {
-        card.querySelector('button').onclick = () => this.abrirModalProduto(prod.id);
+        card.querySelector('.card-rodape button').onclick = () => this.abrirModalProduto(prod.id);
+        card.querySelector('.miniatura-vitrine-img').onclick = () => this.abrirModalProduto(prod.id);
       }
 
       grade.appendChild(card);

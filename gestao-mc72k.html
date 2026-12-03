@@ -8,16 +8,19 @@
   <title>Gestão de Catálogo | Mimun Cestaria</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/vitrine.css">
   <link rel="stylesheet" href="css/painel.css">
 </head>
 <body>
 
-  <header class="topo-admin">
-    <div class="container">
-      <h1 style="font-size:1.25rem; font-weight:900;">Painel Administrativo - Mimun Cestaria</h1>
-      <div style="display:flex; gap:10px;">
-        <a href="index.html" target="_blank" class="btn btn-destaque">Ver Vitrine</a>
-        <button onclick="Admin.sair()" class="btn btn-secundario">Sair</button>
+  <header class="header-vitrine">
+    <div class="container header-conteudo">
+      <a href="index.html" class="logo-area" aria-label="Mimun Cestaria">
+        <img src="ico1.png" alt="Logotipo Mimun Cestaria">
+      </a>
+      <div class="acoes-header-admin">
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-destaque btn-admin-topo">Vitrine</a>
+        <button type="button" onclick="Admin.sair()" class="btn btn-perigo btn-admin-topo">Sair</button>
       </div>
     </div>
   </header>

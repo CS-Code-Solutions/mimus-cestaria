@@ -1,7 +1,7 @@
 const CONFIG_LOJA = {
   nome: 'Mimun Cestaria',
   whatsapp: '5551999999999', // Substituir pelo número oficial com DDI + DDD
-  logoUrl: 'https://via.placeholder.com/180x60?text=Mimun+Cestaria', // URL oficial do logo
+  logoUrl: 'ico1.png', // Logotipo oficial
   bannerUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1350&q=80',
   bannerTitulo: 'Presentes afetivos montados com carinho',
   bannerSubtitulo: 'Escolha sua cesta, personalize o balão, os itens internos e envie seu pedido direto pelo WhatsApp.'

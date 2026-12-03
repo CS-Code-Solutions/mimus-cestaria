@@ -5,32 +5,36 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
 .header-conteudo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.logo-area {
-  display: flex;
-  align-items: center;
   gap: 12px;
 }
 
-.logo-area img {
-  height: 48px;
-  width: 48px;
-  object-fit: contain;
-  border-radius: 8px;
+.logo-area {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
-.logo-area span {
-  font-weight: 900;
-  font-size: 1.25rem;
-  color: var(--cor-primaria);
+.logo-area img {
+  height: 50px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+.btn-wpp-topo {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  min-height: 44px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Banner */
@@ -90,7 +94,7 @@
   font-size: 0.85rem;
   cursor: pointer;
   white-space: nowrap;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .chip-categoria.ativo {
@@ -274,17 +278,17 @@
 /* Botões Flutuantes (WhatsApp + Carrinho) */
 .flutuantes-canto {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 16px;
+  right: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   z-index: 800;
 }
 
 .btn-flutuante {
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: none;
   box-shadow: 0 6px 20px rgba(0,0,0,0.22);
@@ -295,6 +299,7 @@
   position: relative;
   color: var(--cor-branco);
   font-weight: 900;
+  font-size: 1.15rem;
   text-decoration: none;
 }
 
@@ -314,8 +319,8 @@
   color: var(--cor-branco);
   font-size: 0.75rem;
   font-weight: 900;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -385,4 +390,20 @@
   padding: 16px 18px;
   border-top: 1px solid var(--cor-borda);
   background: var(--cor-branco);
+}
+
+@media (max-width: 420px) {
+  .logo-area img {
+    height: 44px;
+    max-width: 132px;
+  }
+
+  .btn-wpp-topo {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .banner-texto h1 {
+    font-size: 1.6rem;
+  }
 }

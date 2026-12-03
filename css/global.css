@@ -1,16 +1,16 @@
 :root {
-  /* Ajuste estas 3 cores conforme a identidade visual oficial da Mimun Cestaria */
-  --cor-primaria: #6b4423;      /* Marrom artesanal / elegante */
-  --cor-secundaria: #f7f3ee;    /* Fundo creme suave */
-  --cor-destaque: #c88a4b;      /* Dourado / caramelo */
+  /* Paleta baseada na identidade visual da Mimus Cestaria */
+  --cor-primaria: #9b111e;      /* Vermelho marsala / vinho do logotipo */
+  --cor-secundaria: #f9ecec;    /* Rosa blush suave (fundo do catálogo) */
+  --cor-destaque: #c59b52;      /* Dourado de apoio (laços / detalhes) */
   
-  --cor-texto: #2c221e;
-  --cor-texto-suave: #6e625c;
+  --cor-texto: #26191a;
+  --cor-texto-suave: #665254;
   --cor-branco: #ffffff;
-  --cor-borda: #e2d9d0;
+  --cor-borda: #ead5d7;
   --cor-sucesso: #25d366;
-  --cor-erro: #c0392b;
-  --sombra-card: 0 4px 16px rgba(44, 34, 30, 0.08);
+  --cor-erro: #b81d2b;
+  --sombra-card: 0 4px 16px rgba(155, 17, 30, 0.08);
   --raio-borda: 12px;
   --fonte-principal: 'Montserrat', sans-serif;
 }
@@ -96,7 +96,7 @@ input, textarea, select {
 }
 
 .rodape-oficial a {
-  color: var(--cor-destaque);
+  color: #f9ecec;
   text-decoration: none;
   font-weight: 700;
 }

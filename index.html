@@ -42,7 +42,7 @@
   <!-- Modal de Personalização do Produto -->
   <div id="modal-produto" class="modal-backdrop">
     <div class="modal-box">
-      <button class="modal-fechar" onclick="Vitrine.fecharModalProduto()">X</button>
+      <button type="button" class="modal-fechar" onclick="Vitrine.fecharModalProduto()">X</button>
       <h2 id="modal-titulo" style="color: var(--cor-primaria); font-weight: 900;"></h2>
       <p id="modal-desc" style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-top: 6px;"></p>
 
@@ -66,14 +66,14 @@
           <span style="font-size: 0.8rem; color: var(--cor-texto-suave);">Total do item:</span>
           <div id="modal-preco-total" style="font-size: 1.35rem; font-weight: 900; color: var(--cor-primaria);">R$ 0,00</div>
         </div>
-        <button class="btn btn-primario" onclick="Vitrine.confirmarAdicaoCarrinho()">Adicionar ao Carrinho</button>
+        <button type="button" class="btn btn-primario" onclick="Vitrine.confirmarAdicaoCarrinho()">Adicionar ao Carrinho</button>
       </div>
     </div>
   </div>
 
   <!-- Botões Flutuantes no Canto -->
   <div class="flutuantes-canto">
-    <button class="btn-flutuante btn-flutuante-carrinho" onclick="Vitrine.abrirCarrinho()" aria-label="Abrir Carrinho">
+    <button type="button" class="btn-flutuante btn-flutuante-carrinho" onclick="Vitrine.abrirCarrinho()" aria-label="Abrir Carrinho">
       🛒
       <span id="badge-carrinho" class="badge-carrinho">0</span>
     </button>
@@ -83,18 +83,18 @@
   </div>
 
   <!-- Carrinho Flutuante Lateral -->
-  <aside id="drawer-carrinho" class="drawer-carrinho">
+  <aside id="drawer-carrinho" class="drawer-carrinho" aria-label="Carrinho de compras">
     <div class="drawer-topo">
       <h3 style="font-weight: 900;">Seu Carrinho</h3>
-      <button onclick="Vitrine.fecharCarrinho()" style="background:none; border:none; color:#fff; font-weight:900; font-size:1.2rem; cursor:pointer;">X</button>
+      <button type="button" onclick="Vitrine.fecharCarrinho()" class="drawer-btn-fechar" aria-label="Fechar carrinho">X</button>
     </div>
 
     <div class="drawer-corpo">
       <div id="itens-carrinho-lista"></div>
 
-      <div id="form-entrega-carrinho" style="margin-top: 18px; display: none;">
+      <div id="form-entrega-carrinho" style="margin-top: 14px; display: none;">
         <h4 style="color: var(--cor-primaria); margin-bottom: 10px;">Dados para Entrega</h4>
-        
+
         <div class="campo-form">
           <label for="pedido-recebedor">Nome de quem vai receber *</label>
           <input type="text" id="pedido-recebedor" class="input-padrao" placeholder="Ex: Maria Silva">
@@ -119,16 +119,17 @@
           <strong>Importante:</strong> Qualquer dúvida, frase para cartão ou informação adicional deverá ser enviada na <strong>mensagem seguinte do WhatsApp</strong> logo após o envio deste pedido.
         </div>
       </div>
-    </div>
 
-    <div class="drawer-rodape">
-      <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 1.15rem; margin-bottom: 12px;">
-        <span>Total Geral:</span>
-        <span id="carrinho-total-geral" style="color: var(--cor-primaria);">R$ 0,00</span>
+      <!-- Resumo e botão flutuante dentro do fluxo do carrinho -->
+      <div id="acao-flutuante-carrinho" class="carrinho-acao-flutuante" style="display: none;">
+        <div class="carrinho-total-linha">
+          <span>Total Geral:</span>
+          <span id="carrinho-total-geral" style="color: var(--cor-primaria);">R$ 0,00</span>
+        </div>
+        <button type="button" class="btn btn-whatsapp btn-finalizar-wpp" onclick="Vitrine.finalizarPedidoWhatsApp()">
+          Finalizar Pedido no WhatsApp
+        </button>
       </div>
-      <button class="btn btn-whatsapp" style="width: 100%;" onclick="Vitrine.finalizarPedidoWhatsApp()">
-        Finalizar Pedido no WhatsApp
-      </button>
     </div>
   </aside>
 

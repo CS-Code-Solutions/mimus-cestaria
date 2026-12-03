@@ -3,24 +3,56 @@ const Vitrine = {
   categoriaAtiva: 'todas',
   produtoSelecionado: null,
   carrinho: [],
+  indiceBanner: 0,
+  timerBanner: null,
 
   async iniciar() {
     this.dados = await BancoDados.listarTudo();
-    this.configurarTopoEBanner();
+    this.configurarTopo();
+    this.iniciarCarrosselBanner();
     this.renderizarCategorias();
     this.renderizarProdutos();
   },
 
-  configurarTopoEBanner() {
+  configurarTopo() {
     document.getElementById('logo-loja').src = CONFIG_LOJA.logoUrl;
-    const banner = document.getElementById('banner-hero');
-    banner.style.backgroundImage = `url('${CONFIG_LOJA.bannerUrl}')`;
     document.getElementById('banner-titulo').textContent = CONFIG_LOJA.bannerTitulo;
     document.getElementById('banner-subtitulo').textContent = CONFIG_LOJA.bannerSubtitulo;
 
     const linkWpp = `https://wa.me/${CONFIG_LOJA.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da Mimun Cestaria e gostaria de tirar uma dúvida.')}`;
     document.getElementById('btn-wpp-topo').href = linkWpp;
     document.getElementById('btn-flutuante-wpp').href = linkWpp;
+  },
+
+  iniciarCarrosselBanner() {
+    if (this.timerBanner) {
+      clearInterval(this.timerBanner);
+      this.timerBanner = null;
+    }
+
+    const slides = (this.dados && Array.isArray(this.dados.banners) && this.dados.banners.length > 0)
+      ? this.dados.banners
+      : [];
+
+    const bannerEl = document.getElementById('banner-hero');
+    if (!bannerEl || slides.length === 0) return;
+
+    this.indiceBanner = 0;
+    const aplicarSlide = () => {
+      const atual = slides[this.indiceBanner % slides.length];
+      if (atual && Seguranca.validarImagemSrc(atual.imagemUrl)) {
+        bannerEl.style.backgroundImage = `url('${atual.imagemUrl}')`;
+      }
+    };
+
+    aplicarSlide();
+
+    if (slides.length > 1) {
+      this.timerBanner = setInterval(() => {
+        this.indiceBanner = (this.indiceBanner + 1) % slides.length;
+        aplicarSlide();
+      }, CONFIG_LOJA.intervaloCarrosselMs || 4500);
+    }
   },
 
   formatarMoeda(valor) {
@@ -103,7 +135,6 @@ const Vitrine = {
     document.getElementById('modal-titulo').textContent = prod.nome;
     document.getElementById('modal-desc').textContent = prod.descricao;
 
-    // 1. Balões
     const selectBalao = document.getElementById('select-balao');
     selectBalao.innerHTML = '';
     this.dados.baloes.forEach(balao => {
@@ -114,7 +145,6 @@ const Vitrine = {
       selectBalao.appendChild(opt);
     });
 
-    // 2. Subprodutos cadastrados dentro do produto com opção de troca
     const listaSub = document.getElementById('lista-troca-subprodutos');
     listaSub.innerHTML = '';
     const opcoesTroca = (prod.subprodutosTrocaIds && prod.subprodutosTrocaIds.length > 0)
@@ -143,7 +173,6 @@ const Vitrine = {
       listaSub.appendChild(div);
     });
 
-    // 3. Adicionais cadastrados com nome e valor
     const listaAdd = document.getElementById('lista-adicionais-modal');
     listaAdd.innerHTML = '';
     const adicionaisDisponiveis = this.dados.adicionais.filter(a => (prod.adicionaisIds || []).includes(a.id));

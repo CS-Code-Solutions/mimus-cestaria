@@ -283,6 +283,30 @@ const Vitrine = {
     this.atualizarCarrinhoUI();
   },
 
+  mostrarErroCarrinho(mensagem) {
+    const acaoFlutuante = document.getElementById('acao-flutuante-carrinho');
+    if (!acaoFlutuante) return;
+
+    let erroEl = document.getElementById('erro-validacao-carrinho');
+    if (!erroEl) {
+      erroEl = document.createElement('div');
+      erroEl.id = 'erro-validacao-carrinho';
+      erroEl.className = 'erro-validacao-carrinho';
+      acaoFlutuante.insertBefore(erroEl, acaoFlutuante.firstChild);
+    }
+
+    erroEl.textContent = mensagem;
+    erroEl.style.display = 'block';
+  },
+
+  limparErroCarrinho() {
+    const erroEl = document.getElementById('erro-validacao-carrinho');
+    if (erroEl) {
+      erroEl.textContent = '';
+      erroEl.style.display = 'none';
+    }
+  },
+
   atualizarCarrinhoUI() {
     const badge = document.getElementById('badge-carrinho');
     if (badge) badge.textContent = this.carrinho.length;
@@ -297,6 +321,7 @@ const Vitrine = {
     lista.innerHTML = '';
 
     if (this.carrinho.length === 0) {
+      this.limparErroCarrinho();
       lista.innerHTML = '<p style="text-align:center; color:var(--cor-texto-suave); margin-top:30px;">Seu carrinho está vazio.</p>';
       if (formEntrega) formEntrega.style.display = 'none';
       if (acaoFlutuante) acaoFlutuante.style.display = 'none';
@@ -354,6 +379,7 @@ const Vitrine = {
   fecharCarrinho() {
     const drawer = document.getElementById('drawer-carrinho');
     if (drawer) drawer.classList.remove('aberto');
+    this.limparErroCarrinho();
     const acaoFlutuante = document.getElementById('acao-flutuante-carrinho');
     if (acaoFlutuante) acaoFlutuante.style.display = 'none';
     document.body.style.overflow = '';
@@ -361,18 +387,26 @@ const Vitrine = {
 
   finalizarPedidoWhatsApp() {
     if (this.carrinho.length === 0) {
-      alert('Adicione pelo menos uma cesta ao carrinho antes de finalizar.');
+      this.mostrarErroCarrinho('Adicione pelo menos uma cesta ao carrinho antes de finalizar.');
       return;
     }
 
-    const recebedor = document.getElementById('pedido-recebedor').value.trim();
-    const endereco = document.getElementById('pedido-endereco').value.trim();
-    const pagamento = document.getElementById('pedido-pagamento').value;
+    const recebedorInput = document.getElementById('pedido-recebedor');
+    const enderecoInput = document.getElementById('pedido-endereco');
+    const pagamentoInput = document.getElementById('pedido-pagamento');
+
+    const recebedor = recebedorInput ? recebedorInput.value.trim() : '';
+    const endereco = enderecoInput ? enderecoInput.value.trim() : '';
+    const pagamento = pagamentoInput ? pagamentoInput.value : 'PIX';
 
     if (!recebedor || !endereco) {
-      alert('Por favor, preencha o nome de quem vai receber e o endereço de entrega.');
+      this.mostrarErroCarrinho('Preencha o nome de quem vai receber e o endereço de entrega.');
+      if (!recebedor && recebedorInput) recebedorInput.focus();
+      else if (enderecoInput) enderecoInput.focus();
       return;
     }
+
+    this.limparErroCarrinho();
 
     let mensagem = `*NOVO PEDIDO - MIMUN CESTARIA*\n\n`;
     let totalGeral = 0;

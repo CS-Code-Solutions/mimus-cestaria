@@ -1,5 +1,5 @@
 const CONFIG_LOJA = {
-  nome: 'Mimun Cestaria',
+  nome: 'Mimus Cestaria',
   whatsapp: '5551999999999', // Substituir pelo número oficial com DDI + DDD
   logoUrl: 'ico1.png', // Logotipo oficial
   intervaloCarrosselMs: 4500, // Tempo de troca automática do banner (em ms)
@@ -7,8 +7,8 @@ const CONFIG_LOJA = {
   bannerSubtitulo: 'Escolha sua cesta, personalize o balão, os itens internos e envie seu pedido direto pelo WhatsApp.'
 };
 
-const CHAVE_DB = 'mimun_cestaria_db_v2';
-const CHAVE_WHATSAPP_LOCAL = 'mimun_whatsapp_numero';
+const CHAVE_DB = 'mimus_cestaria_db_v2';
+const CHAVE_WHATSAPP_LOCAL = 'mimus_whatsapp_numero';
 
 // Dados iniciais de exemplo para a vitrine já abrir funcional
 const DADOS_INICIAIS = {

@@ -150,6 +150,35 @@
   height: 230px;
   object-fit: cover;
   background-color: #eee;
+  display: block;
+}
+
+/* Faixa de pré-visualização em miniatura dentro do card */
+.miniatura-vitrine-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background-color: var(--cor-secundaria);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.miniatura-vitrine-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-branco);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.miniatura-vitrine-texto {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  line-height: 1.25;
 }
 
 .card-corpo {

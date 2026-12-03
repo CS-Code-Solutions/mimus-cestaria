@@ -12,29 +12,31 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .logo-area {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .logo-area img {
-  height: 50px;
+  height: 64px;
   width: auto;
-  max-width: 150px;
+  max-width: 220px;
   object-fit: contain;
   display: block;
 }
 
 .btn-wpp-topo {
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  min-height: 44px;
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  min-height: 38px;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 /* Banner */
@@ -392,15 +394,16 @@
   background: var(--cor-branco);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .logo-area img {
-    height: 44px;
-    max-width: 132px;
+    height: 58px;
+    max-width: 205px;
   }
 
   .btn-wpp-topo {
-    padding: 8px 12px;
-    font-size: 0.8rem;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    min-height: 36px;
   }
 
   .banner-texto h1 {

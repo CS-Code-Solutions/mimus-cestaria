@@ -127,10 +127,6 @@ const Vitrine = {
       card.innerHTML = `
         ${seloHtml}
         <img class="card-img" src="${imgSegura}" alt="${nomeSeguro}" loading="lazy">
-        <div class="miniatura-vitrine-box">
-          <img class="miniatura-vitrine-img" src="${imgSegura}" alt="Miniatura de ${nomeSeguro}" loading="lazy">
-          <span class="miniatura-vitrine-texto">Pré-visualização em miniatura • ${prod.disponivel ? 'Toque para personalizar' : 'Indisponível'}</span>
-        </div>
         <div class="card-corpo">
           <span class="card-categoria-tag">${Seguranca.sanitizarTexto(cat ? cat.nome : 'Cesta')}</span>
           <h3 class="card-titulo">${nomeSeguro}</h3>
@@ -146,9 +142,7 @@ const Vitrine = {
 
       if (prod.disponivel) {
         const btnAdd = card.querySelector('.card-rodape button');
-        const miniImg = card.querySelector('.miniatura-vitrine-img');
         if (btnAdd) btnAdd.onclick = () => this.abrirModalProduto(prod.id);
-        if (miniImg) miniImg.onclick = () => this.abrirModalProduto(prod.id);
       }
 
       grade.appendChild(card);

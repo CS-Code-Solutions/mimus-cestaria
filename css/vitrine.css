@@ -409,13 +409,13 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 14px 16px calc(190px + env(safe-area-inset-bottom, 0px));
+  padding: 14px 16px calc(192px + env(safe-area-inset-bottom, 0px));
 }
 
 .item-carrinho {
   border: 1px solid var(--cor-borda);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--raio-borda);
+  padding: 12px;
   margin-bottom: 10px;
   background: var(--cor-secundaria);
 }
@@ -427,7 +427,7 @@
 }
 
 .aviso-whatsapp-pedido {
-  background: #fff8e7;
+  background: var(--cor-secundaria);
   border-left: 4px solid var(--cor-destaque);
   padding: 10px 12px;
   font-size: 0.8rem;
@@ -436,18 +436,29 @@
   margin: 12px 0 18px;
 }
 
-/* Cartão flutuante elevado acima da barra/menu do celular */
+.erro-validacao-carrinho {
+  display: none;
+  background: #fdecec;
+  border: 1px solid #f5c2c7;
+  color: var(--cor-erro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Cartão flutuante alinhado à estética da vitrine */
 .carrinho-acao-flutuante {
   position: fixed;
   right: 12px;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   width: min(406px, calc(100vw - 24px));
-  background: rgba(255, 255, 255, 0.99);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--cor-primaria);
-  box-shadow: 0 12px 28px rgba(155, 17, 30, 0.26);
-  border-radius: 14px;
-  padding: 12px 14px;
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-card);
+  border-radius: var(--raio-borda);
+  padding: 14px;
   z-index: 1000;
 }
 
@@ -457,6 +468,7 @@
   align-items: center;
   font-weight: 900;
   font-size: 1.08rem;
+  color: var(--cor-texto);
   margin-bottom: 10px;
 }
 
